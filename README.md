@@ -131,3 +131,45 @@ tidak menguji kualitas model penelitian. `tests/test_generic_model.py` membuktik
 - Kinerja model CKD pada populasi Indonesia belum diketahui; pada model ini usia sangat dominan (lihat halaman Hasil Penelitian).
 - Rentang validasi form (mis. berat 20–250 kg) adalah batas kewajaran di manifest, bukan rentang data pelatihan; nilai di luar rentang pelatihan memunculkan peringatan.
 - Fitur berita terkini sudah dihapus sesuai masukan pembimbing.
+
+## Mengakses dan Memperbarui dari GitHub
+
+Repositori: `https://github.com/dyas47075-hub/NefroScreen.git`
+
+### 1. Mengakses & Menjalankan untuk Pengguna Baru (Clone)
+File sensitif dan biner lokal (`.env`, `*.db`, `.venv/`, dan `models/*.pkl`) dikecualikan oleh `.gitignore`, sehingga pengguna baru perlu menyiapkan lingkungan lokal setelah clone:
+
+```bash
+git clone https://github.com/dyas47075-hub/NefroScreen.git
+cd NefroScreen
+python -m venv .venv
+# Windows: .venv\Scripts\activate  |  Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Selanjutnya:
+1. Buat berkas `.env` (atur `DATABASE_URL`, `SECRET_KEY`, dan `ADMIN_PASSWORD` sementara untuk akun admin pertama).
+2. Salin berkas model `.pkl` ke folder `models/` (opsional untuk mode placeholder CKD bawaan).
+3. Jalankan server: `uvicorn app.main:app --reload`, lalu buka `http://127.0.0.1:8000`.
+
+### 2. Mengambil Pembaruan Terbaru (Pull)
+Untuk memperbarui salinan lokal ketika ada perubahan di repositori GitHub:
+
+```bash
+git pull origin main
+pip install -r requirements.txt   # jalankan jika ada pembaruan dependensi
+```
+
+### 3. Mengirim Pembaruan ke GitHub (Kolaborator & Kontributor)
+- **Akses langsung (Kolaborator)**: Pemilik repositori menambahkan akun GitHub kolaborator melalui menu **Settings → Collaborators** di repositori GitHub, atau mengatur visibilitas repositori sesuai kebutuhan.
+- **Alur pembaruan yang disarankan**:
+  ```bash
+  git checkout -b fitur/nama-perubahan
+  git add .
+  git commit -m "deskripsi singkat perubahan"
+  git push -u origin fitur/nama-perubahan
+  ```
+  Setelah itu buka GitHub dan buat **Pull Request** ke branch `main` (atau jalankan `git push origin main` jika diberi izin push langsung ke `main`).
+- **Tanpa akses tulis langsung (Kontributor eksternal)**: Klik **Fork** di halaman GitHub, clone repositori fork Anda, buat branch perubahan, push ke fork, lalu ajukan **Pull Request** ke `dyas47075-hub/NefroScreen`.
+
+> Jangan menghapus aturan pada `.gitignore` sebelum `git push` agar kredensial (`.env`), basis data lokal (`*.db`), dan `.venv/` tidak ikut terunggah.
