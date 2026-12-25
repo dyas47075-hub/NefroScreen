@@ -1,0 +1,8 @@
+pytest>=8
+httpx>=0.27
+playwright>=1.45
+# alat pengujian white box
+pytest-cov
+radon
+bandit
+pylint

@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "app": {
+    "name": "TensiCek",
+    "tagline": "Skrining awal risiko hipertensi",
+    "description": "Contoh model lain.",
+    "disclaimer": "Model contoh.",
+    "highlights": []
+  },
+  "target": {
+    "label": "hipertensi",
+    "short": "HT"
+  },
+  "pages": {
+    "edukasi": false,
+    "penelitian": false
+  },
+  "threshold": 0.4,
+  "fields": [
+    {
+      "key": "umur",
+      "feature": "age",
+      "label": "Umur",
+      "group": "Data diri",
+      "type": "number",
+      "unit": "tahun",
+      "min": 17,
+      "max": 90,
+      "integer": true
+    },
+    {
+      "key": "bb",
+      "feature": "weight",
+      "label": "Berat",
+      "group": "Data diri",
+      "type": "number",
+      "unit": "kg",
+      "min": 30,
+      "max": 200
+    },
+    {
+      "key": "tb",
+      "feature": "height",
+      "label": "Tinggi",
+      "group": "Data diri",
+      "type": "number",
+      "unit": "cm",
+      "min": 120,
+      "max": 210
+    },
+    {
+      "key": "imt",
+      "feature": "bmi",
+      "label": "IMT",
+      "group": "Data diri",
+      "type": "derived",
+      "formula": "bb / (tb / 100) ** 2",
+      "decimals": 1
+    },
+    {
+      "key": "garam",
+      "feature": "salt",
+      "label": "Konsumsi garam",
+      "group": "Gaya hidup",
+      "type": "select",
+      "options": [
+        {
+          "label": "Rendah",
+          "model": "low"
+        },
+        {
+          "label": "Sedang",
+          "model": "mid"
+        },
+        {
+          "label": "Tinggi",
+          "model": "high"
+        }
+      ]
+    },
+    {
+      "key": "olahraga",
+      "feature": "exercise_days",
+      "label": "Hari olahraga per minggu",
+      "group": "Gaya hidup",
+      "type": "number",
+      "unit": "hari",
+      "min": 0,
+      "max": 7,
+      "integer": true
+    },
+    {
+      "key": "riwayat_keluarga",
+      "feature": "family_hx",
+      "label": "Riwayat hipertensi keluarga",
+      "group": "Gaya hidup",
+      "type": "yesno"
+    }
+  ],
+  "list_columns": [
+    {
+      "label": "Umur",
+      "template": "{umur}"
+    },
+    {
+      "label": "IMT",
+      "template": "{imt}"
+    }
+  ],
+  "trend": {
+    "key": "imt",
+    "label": "IMT",
+    "unit": "kg/m²"
+  },
+  "advice": {
+    "high": [
+      {
+        "icon": "pulse",
+        "text": "Ukur tekanan darah ulang."
+      }
+    ],
+    "low": [
+      {
+        "icon": "check",
+        "text": "Pertahankan pola hidup sehat."
+      }
+    ]
+  },
+  "interpretation": [
+    "Contoh interpretasi."
+  ],
+  "info": {
+    "card": [
+      [
+        "Algoritma",
+        "Regresi logistik"
+      ]
+    ],
+    "metrics": [],
+    "notes": []
+  }
+}

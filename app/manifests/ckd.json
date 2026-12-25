@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "placeholder": true,
+  "app": {
+    "name": "NefroScreen",
+    "tagline": "Skrining awal risiko penyakit ginjal kronis",
+    "description": "Alat bantu tenaga kesehatan untuk memprioritaskan pasien yang perlu pemeriksaan lanjutan.",
+    "disclaimer": "Hasil ini merupakan skrining awal, bukan diagnosis. Model belum divalidasi pada populasi Indonesia.",
+    "highlights": [
+      {
+        "title": "Tanpa laboratorium",
+        "text": "Data pasien, pengukuran fisik, dan riwayat"
+      },
+      {
+        "title": "Hasil langsung",
+        "text": "Kategori risiko beserta saran tindak lanjut"
+      },
+      {
+        "title": "Penjelasan per pasien",
+        "text": "Faktor yang memengaruhi hasil (SHAP)"
+      }
+    ]
+  },
+  "target": {
+    "label": "penyakit ginjal kronis",
+    "short": "CKD"
+  },
+  "pages": {
+    "edukasi": true,
+    "penelitian": false
+  },
+  "fields": [
+    {
+      "key": "usia",
+      "feature": "age",
+      "label": "Usia",
+      "group": "Data pasien",
+      "type": "number",
+      "unit": "tahun",
+      "min": 18,
+      "max": 80,
+      "integer": true,
+      "format": "{v} tahun",
+      "hint": "Hanya dewasa 18–80 tahun"
+    },
+    {
+      "key": "jenis_kelamin",
+      "feature": "gender",
+      "label": "Jenis kelamin",
+      "group": "Data pasien",
+      "type": "select",
+      "options": [
+        {
+          "label": "Laki-laki",
+          "model": "Male"
+        },
+        {
+          "label": "Perempuan",
+          "model": "Female"
+        }
+      ]
+    },
+    {
+      "key": "berat_kg",
+      "feature": "weight_kg",
+      "label": "Berat badan",
+      "group": "Pengukuran fisik",
+      "type": "number",
+      "unit": "kg",
+      "min": 20,
+      "max": 250,
+      "placeholder": "mis. 65"
+    },
+    {
+      "key": "tinggi_cm",
+      "feature": "height_cm",
+      "label": "Tinggi badan",
+      "group": "Pengukuran fisik",
+      "type": "number",
+      "unit": "cm",
+      "min": 100,
+      "max": 220,
+      "placeholder": "mis. 165"
+    },
+    {
+      "key": "bmi",
+      "feature": "bmi",
+      "label": "BMI",
+      "group": "Pengukuran fisik",
+      "type": "derived",
+      "unit": "kg/m²",
+      "formula": "berat_kg / (tinggi_cm / 100) ** 2",
+      "decimals": 1,
+      "hint": "Dihitung dari berat dan tinggi"
+    },
+    {
+      "key": "sistolik",
+      "feature": "bp_systolic",
+      "label": "Tekanan darah sistolik",
+      "group": "Pengukuran fisik",
+      "type": "number",
+      "unit": "mmHg",
+      "min": 70,
+      "max": 250,
+      "integer": true,
+      "placeholder": "mis. 120"
+    },
+    {
+      "key": "diastolik",
+      "feature": "bp_diastolic",
+      "label": "Tekanan darah diastolik",
+      "group": "Pengukuran fisik",
+      "type": "number",
+      "unit": "mmHg",
+      "min": 40,
+      "max": 150,
+      "integer": true,
+      "placeholder": "mis. 80"
+    },
+    {
+      "key": "diabetes",
+      "feature": "diabetes_diagnosed",
+      "label": "Pernah didiagnosis diabetes?",
+      "group": "Riwayat dan kebiasaan",
+      "type": "yesno"
+    },
+    {
+      "key": "insulin",
+      "feature": "insulin_use",
+      "label": "Memakai insulin?",
+      "group": "Riwayat dan kebiasaan",
+      "type": "yesno",
+      "show_if": {
+        "diabetes": true
+      },
+      "hidden_value": 0.0,
+      "hint": "Aktif bila diabetes = Ya"
+    },
+    {
+      "key": "obat_oral",
+      "feature": "diabetes_pills",
+      "label": "Memakai obat diabetes oral?",
+      "group": "Riwayat dan kebiasaan",
+      "type": "yesno",
+      "show_if": {
+        "diabetes": true
+      },
+      "hidden_value": 0.0,
+      "hint": "Aktif bila diabetes = Ya"
+    },
+    {
+      "key": "pernah_merokok",
+      "feature": "ever_smoked",
+      "label": "Pernah merokok?",
+      "group": "Riwayat dan kebiasaan",
+      "type": "yesno"
+    },
+    {
+      "key": "perokok_saat_ini",
+      "feature": "current_smoker",
+      "label": "Perokok saat ini?",
+      "group": "Riwayat dan kebiasaan",
+      "type": "select",
+      "show_if": {
+        "pernah_merokok": true
+      },
+      "hidden_value": "tidak sama sekali",
+      "hint": "Aktif bila pernah merokok",
+      "options": [
+        {
+          "label": "Setiap hari",
+          "model": "setiap hari"
+        },
+        {
+          "label": "Kadang-kadang",
+          "model": "kadang-kadang"
+        },
+        {
+          "label": "Tidak sama sekali",
+          "model": "tidak sama sekali"
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "expr": "diastolik < sistolik",
+      "message": "Tekanan darah diastolik harus lebih rendah dari sistolik."
+    }
+  ],
+  "list_columns": [
+    {
+      "label": "Usia",
+      "template": "{usia} th"
+    },
+    {
+      "label": "Jenis kelamin",
+      "template": "{jenis_kelamin}"
+    },
+    {
+      "label": "TD",
+      "template": "{sistolik}/{diastolik}"
+    }
+  ],
+  "trend": {
+    "key": "sistolik",
+    "label": "Tekanan darah sistolik",
+    "unit": "mmHg"
+  },
+  "advice": {
+    "high": [
+      {
+        "icon": "pulse",
+        "text": "Disarankan pemeriksaan eGFR dan albuminuria."
+      },
+      {
+        "icon": "users",
+        "text": "Tindak lanjuti sesuai penilaian klinis."
+      }
+    ],
+    "low": [
+      {
+        "icon": "alert",
+        "text": "Tetap periksa bila ada diabetes, hipertensi, keluhan, atau pertimbangan klinis lain."
+      },
+      {
+        "icon": "cal",
+        "text": "Ulangi skrining sesuai penilaian klinis."
+      }
+    ]
+  },
+  "interpretation": [
+    "Hasil ini merupakan skrining awal, bukan diagnosis.",
+    "Risiko rendah tidak menyingkirkan penyakit ginjal kronis."
+  ],
+  "info": {
+    "card": [
+      [
+        "Algoritma",
+        "XGBoost + Platt"
+      ],
+      [
+        "Parameter",
+        "12 isian tanpa laboratorium"
+      ],
+      [
+        "Ambang risiko tinggi",
+        "τ = 0,35"
+      ]
+    ],
+    "notes": [
+      [
+        "Algoritma",
+        "XGBoost + kalibrasi Platt"
+      ],
+      [
+        "Data latih",
+        "NHANES 2021–2023"
+      ]
+    ],
+    "form_notes": [
+      "Tidak memerlukan hasil laboratorium."
+    ]
+  }
+}
