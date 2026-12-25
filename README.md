@@ -164,7 +164,6 @@ pip install -r requirements.txt   # jalankan jika ada pembaruan dependensi
 - **Akses langsung (Kolaborator)**: Pemilik repositori menambahkan akun GitHub kolaborator melalui menu **Settings → Collaborators** di repositori GitHub, atau mengatur visibilitas repositori sesuai kebutuhan.
 - **Alur pembaruan yang disarankan**:
   ```bash
-  git checkout -b fitur/nama-perubahan
   git add .
   git commit -m "deskripsi singkat perubahan"
   git push -u origin fitur/nama-perubahan
